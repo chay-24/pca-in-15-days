@@ -4,7 +4,7 @@ L.d4 = (L.d4 || []).concat([
 {id:'d4-sdlc', t:'SDLC, CI/CD, root cause analysis, service catalog', h:`
 <h4>Software development lifecycle (SDLC)</h4>
 <div class="flow">
-<div style="--c:var(--blue)">Plan</div><div style="--c:var(--green)">Code</div><div style="--c:var(--amber)">Build</div><div style="--c:var(--red)">Test</div><div style="--c:var(--purple)">Release</div><div style="--c:var(--teal)">Operate and monitor</div>
+<div style="--c:var(--graphite)">Plan</div><div style="--c:var(--sage)">Code</div><div style="--c:var(--ochre)">Build</div><div style="--c:var(--brick)">Test</div><div style="--c:var(--plum)">Release</div><div style="--c:var(--pine)">Operate and monitor</div>
 </div>
 <p>Modern teams go round this loop in small, fast steps (Agile, DevOps). Small changes are easier to test and roll back.</p>
 <h4>CI/CD on Google Cloud</h4>
@@ -90,9 +90,9 @@ L.d5 = (L.d5 || []).concat([
 {id:'d5-api', t:'API management with Apigee', h:`
 <p>An <b>API</b> is a door into your system for other programs. <b>Apigee</b> is Google's full API management platform: a smart gatekeeper in front of your backends.</p>
 <div class="flow">
-<div style="--c:var(--blue)">Partners / apps</div>
-<div style="--c:var(--red)">Apigee<small>security, quotas, analytics</small></div>
-<div style="--c:var(--green)">Your backends<small>Cloud Run, GKE, on-prem</small></div>
+<div style="--c:var(--graphite)">Partners / apps</div>
+<div style="--c:var(--brick)">Apigee<small>security, quotas, analytics</small></div>
+<div style="--c:var(--sage)">Your backends<small>Cloud Run, GKE, on-prem</small></div>
 </div>
 <ul><li><b>Security:</b> API keys, OAuth 2.0, JWT, mTLS; threat protection.</li>
 <li><b>Traffic control:</b> rate limits, quotas, spike arrest (protect backends from too many calls).</li>
@@ -156,10 +156,10 @@ L.d6 = (L.d6 || []).concat([
 <li>Few, clear, actionable alerts with a runbook link. Too many alerts → people ignore them.</li></ul>
 <h4>Monitor the four golden signals</h4>
 <div class="grid3">
-<div class="nest" style="--c:var(--blue)"><b>Latency</b>How long requests take</div>
-<div class="nest" style="--c:var(--green)"><b>Traffic</b>How many requests</div>
-<div class="nest" style="--c:var(--red)"><b>Errors</b>How many fail</div>
-<div class="nest" style="--c:var(--amber)"><b>Saturation</b>How full the system is</div>
+<div class="nest" style="--c:var(--graphite)"><b>Latency</b>How long requests take</div>
+<div class="nest" style="--c:var(--sage)"><b>Traffic</b>How many requests</div>
+<div class="nest" style="--c:var(--brick)"><b>Errors</b>How many fail</div>
+<div class="nest" style="--c:var(--ochre)"><b>Saturation</b>How full the system is</div>
 </div>
 <h4>Profiling and benchmarking</h4>
 <ul><li><b>Profiling</b> finds slow code (Cloud Profiler). <b>Benchmarking</b> measures speed against a baseline (load tests, PerfKit Benchmarker) to pick machine types and spot regressions.</li></ul>
@@ -167,9 +167,9 @@ L.d6 = (L.d6 || []).concat([
 
 {id:'d6-sre', t:'SRE basics: SLI, SLO, SLA, error budgets', h:`
 <div class="flow">
-<div style="--c:var(--blue)">SLI<small>the measurement: "99.95% of requests succeeded"</small></div>
-<div style="--c:var(--green)">SLO<small>the goal: "99.9% should succeed"</small></div>
-<div style="--c:var(--red)">SLA<small>the contract: "below 99.5% we pay you back"</small></div>
+<div style="--c:var(--graphite)">SLI<small>the measurement: "99.95% of requests succeeded"</small></div>
+<div style="--c:var(--sage)">SLO<small>the goal: "99.9% should succeed"</small></div>
+<div style="--c:var(--brick)">SLA<small>the contract: "below 99.5% we pay you back"</small></div>
 </div>
 <ul><li><b>SLI</b> (indicator): a number you measure (availability, latency, error rate).</li>
 <li><b>SLO</b> (objective): your internal target. Should be stricter than the SLA.</li>
@@ -191,9 +191,9 @@ L.d6 = (L.d6 || []).concat([
 <li>Quality gates in the pipeline: build fails if tests or scans fail.</li></ul>
 <h4>Reliability in production (6.6)</h4>
 <div class="grid3">
-<div class="nest" style="--c:var(--red)"><b>Chaos engineering</b>Break things on purpose (kill a VM, add latency, fail a zone) in a controlled way to prove the system heals.</div>
-<div class="nest" style="--c:var(--amber)"><b>Penetration testing</b>Ethical hackers attack your app. You do <b>not</b> need to ask Google first, but must follow the Acceptable Use Policy and test only your own resources.</div>
-<div class="nest" style="--c:var(--blue)"><b>Load testing</b>Simulate many users to check autoscaling and find limits <b>before</b> launch day. Check quotas first.</div>
+<div class="nest" style="--c:var(--brick)"><b>Chaos engineering</b>Break things on purpose (kill a VM, add latency, fail a zone) in a controlled way to prove the system heals.</div>
+<div class="nest" style="--c:var(--ochre)"><b>Penetration testing</b>Ethical hackers attack your app. You do <b>not</b> need to ask Google first, but must follow the Acceptable Use Policy and test only your own resources.</div>
+<div class="nest" style="--c:var(--graphite)"><b>Load testing</b>Simulate many users to check autoscaling and find limits <b>before</b> launch day. Check quotas first.</div>
 </div>
 <ul><li>Also: DR drills, canary analysis, synthetic monitoring (uptime checks), capacity planning.</li></ul>
 <div class="key"><b>Remember</b>"Prove the app survives a zone failure" → chaos engineering / DR test. "Make sure it handles Black Friday" → load test early, raise quotas.</div>`}

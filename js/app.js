@@ -78,7 +78,7 @@ R.home = () => {
    <div class="panel"><div class="mute small">Next step</div><div class="big" style="font-size:28px;margin:6px 0">${next < 0 ? 'All 15 days done' : 'Day ' + (next + 1)}</div><p class="small">${next < 0 ? 'Do another mock exam and read the cheat sheet.' : esc(PLAN[next].t)}</p>${next < 0 ? '' : `<button class="btn" data-day="${next}" data-scroll="1">Open day ${next + 1}</button>`}</div>
    <div class="panel"><label class="field" for="examDate">My exam date</label><input type="date" id="examDate" value="${esc(P.exam || '')}" style="min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:0 12px;font-size:16px;margin:6px 0;width:100%"><div class="big" style="font-size:26px">${left || 'Set your date'}</div></div>
    <div class="panel"><div class="mute small">Lessons understood</div><div class="big">${ul}<span class="mute" style="font-size:20px"> / ${ids.length}</span></div><div class="pbar" style="margin-top:10px"><i style="width:${ul / ids.length * 100}%"></i></div></div>
-   <div class="panel"><div class="mute small">Flashcards known</div><div class="big">${uk}<span class="mute" style="font-size:20px"> / ${CARDS.length}</span></div><div class="pbar" style="margin-top:10px;--c:var(--green)"><i style="width:${uk / CARDS.length * 100}%"></i></div></div>
+   <div class="panel"><div class="mute small">Flashcards known</div><div class="big">${uk}<span class="mute" style="font-size:20px"> / ${CARDS.length}</span></div><div class="pbar" style="margin-top:10px;--c:var(--sage)"><i style="width:${uk / CARDS.length * 100}%"></i></div></div>
    <div class="panel"><div class="mute small">Best mock exam</div><div class="big">${best === null ? '–' : best + '%'}</div><p class="small mute" style="margin-top:8px">${best === null ? 'Try one after day 13.' : best >= 85 ? 'Exam-ready level.' : 'Aim for 85% or more.'}</p></div>`;
 };
 
@@ -215,7 +215,7 @@ function quizSetup() {
      <button class="btn" data-mock>Start mock exam</button>
      <p class="small mute" style="margin-top:14px">Tip: on a computer, press A–D to choose and Enter to go on.</p></div>
    </div>
-   ${hist.length ? `<h3 style="margin-top:26px">Your recent results</h3><div class="hbars">${hist.map(h => { const p = Math.round(h.s / h.n * 100); return `<div class="hb"><span>${new Date(h.t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} · ${esc(filterLabel(h.f))}</span><div><i style="width:${p}%;--c:${p >= 85 ? 'var(--green)' : p >= 70 ? 'var(--amber)' : 'var(--red)'}"></i><em>${h.s} of ${h.n} · ${p}%</em></div></div>`; }).join('')}</div>` : ''}`;
+   ${hist.length ? `<h3 style="margin-top:26px">Your recent results</h3><div class="hbars">${hist.map(h => { const p = Math.round(h.s / h.n * 100); return `<div class="hb"><span>${new Date(h.t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} · ${esc(filterLabel(h.f))}</span><div><i style="width:${p}%;--c:${p >= 85 ? 'var(--sage)' : p >= 70 ? 'var(--ochre)' : 'var(--brick)'}"></i><em>${h.s} of ${h.n} · ${p}%</em></div></div>`; }).join('')}</div>` : ''}`;
 }
 function quizQuestion() {
   const Q = U.Q, id = Q.ids[Q.i], q = QS[id], pm = Q.perm[id], sel = Q.ans[id] || [];
@@ -227,10 +227,10 @@ function quizQuestion() {
      <button class="btn ghost" data-qend>${practice ? 'End practice' : 'Finish exam'}</button></div>
    ${Q.ask ? `<div class="trap" style="margin-top:12px"><b>${practice ? 'End this practice now?' : 'Finish the exam now?'}</b><br>${unanswered ? `${unanswered} question${unanswered === 1 ? ' is' : 's are'} not answered yet. ` : ''}<div class="row" style="margin-top:8px"><button class="btn" data-qfinish>Yes, show results</button><button class="btn ghost" data-qcancel>Keep going</button></div></div>` : ''}
    <div class="grid-n">${Q.ids.map((x, j) => { let c = ''; if (j === Q.i) c += ' cur'; const a = (Q.ans[x] || []).length; if (practice && Q.chk[x]) c += same(Q.ans[x], QS[x].a) ? ' r' : ' w'; else if (a) c += ' a'; if (Q.flag[x]) c += ' f'; return `<button class="${c.trim()}" data-qgo="${j}" aria-label="Question ${j + 1}">${j + 1}</button>`; }).join('')}</div>
-   <div class="qcard"><div class="qmeta"><span>Section ${q.d}: ${esc(DOMAINS[q.d - 1].name)}</span>${q.c ? `<span>Case study: ${esc(CASEN[q.c])}</span>` : ''}${multi ? `<span style="color:var(--blue)">Pick ${q.a.length} answers</span>` : ''}</div>
+   <div class="qcard"><div class="qmeta"><span>Section ${q.d}: ${esc(DOMAINS[q.d - 1].name)}</span>${q.c ? `<span>Case study: ${esc(CASEN[q.c])}</span>` : ''}${multi ? `<span style="color:var(--graphite)">Pick ${q.a.length} answers</span>` : ''}</div>
     <div class="qtext">${esc(q.q)}</div>
     ${pm.map((oi, k) => { let c = 'qo'; if (sel.includes(oi)) c += ' sel'; if (checked) { if (q.a.includes(oi)) c += ' right'; else if (sel.includes(oi)) c += ' wrong'; } return `<button class="${c}" data-o="${oi}" ${checked ? 'disabled' : ''} aria-pressed="${sel.includes(oi)}"><span class="l">${'ABCDEF'[k]}</span><span>${esc(q.o[oi])}</span></button>`; }).join('')}
-    ${checked ? `<div class="expl" style="border-color:${ok ? 'var(--green)' : 'var(--red)'}"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(q.e)}</div>` : ''}
+    ${checked ? `<div class="expl" style="border-color:${ok ? 'var(--ok)' : 'var(--bad)'}"><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(q.e)}</div>` : ''}
    </div>
    <div class="qnav"><button class="btn ghost" data-qprev ${Q.i === 0 ? 'disabled' : ''}>Previous</button>
     ${practice ? '' : `<button class="btn ghost" data-flag>${Q.flag[id] ? 'Remove flag' : 'Flag for review'}</button>`}
@@ -241,13 +241,13 @@ function quizResults() {
   const wrong = Q.ids.filter(id => !same(Q.ans[id] || [], QS[id].a));
   const msg = pct >= 85 ? 'Great work. This is exam-ready level. Keep it up with another set.' : pct >= 70 ? 'Close. Read the explanations below, then re-read the lessons for your weakest section.' : 'Keep going. Re-read the lessons for the sections with short bars, then try again.';
   const list = (U.onlyWrong ? wrong : Q.ids);
-  $('#qbody').innerHTML = `<div class="panel" style="border-left:10px solid ${pct >= 85 ? 'var(--green)' : pct >= 70 ? 'var(--amber)' : 'var(--red)'}"><div class="mute small">${esc(Q.mode === 'mock' ? 'Mock exam' : 'Practice · ' + filterLabel(Q.f))}</div><div class="big" style="margin:6px 0">${pct}%</div><p style="margin:0">${s} of ${n} correct. ${msg}</p></div>
+  $('#qbody').innerHTML = `<div class="panel"><div class="mute small">${esc(Q.mode === 'mock' ? 'Mock exam' : 'Practice · ' + filterLabel(Q.f))}</div><div class="big" style="margin:6px 0">${pct}%</div><p style="margin:0">${s} of ${n} correct. ${msg}</p></div>
    <h3 style="margin-top:22px">By section</h3>
    <div class="hbars">${DOMAINS.map(d => { const b = by[d.n]; if (!b) return ''; const p = Math.round(b[0] / b[1] * 100); return `<div class="hb"><span>${d.n}. ${esc(d.name)}</span><div><i style="width:${Math.max(p, 2)}%;--c:${d.c}"></i><em>${b[0]} of ${b[1]} · ${p}%</em></div></div>`; }).join('')}</div>
    <div class="row"><button class="btn" data-retry ${wrong.length ? '' : 'disabled'}>Practise the ${wrong.length} I got wrong</button><button class="btn ghost" data-qnew>New quiz</button></div>
    <h3 style="margin-top:26px">Review answers</h3>
    <label class="chip"><input type="checkbox" id="onlyWrong" ${U.onlyWrong ? 'checked' : ''} style="width:20px;height:20px"> Show only wrong answers</label>
-   ${list.map(id => { const q = QS[id], a = Q.ans[id] || [], ok = same(a, q.a); return `<div class="qcard"><div class="qmeta"><span style="color:${ok ? 'var(--green)' : 'var(--red)'}">${ok ? 'Correct' : a.length ? 'Wrong' : 'Not answered'}</span><span>Section ${q.d}</span>${q.c ? `<span>${esc(CASEN[q.c])}</span>` : ''}</div><div class="qtext" style="font-size:17px">${esc(q.q)}</div>
+   ${list.map(id => { const q = QS[id], a = Q.ans[id] || [], ok = same(a, q.a); return `<div class="qcard"><div class="qmeta"><span style="color:${ok ? 'var(--ok)' : 'var(--bad)'}">${ok ? 'Correct' : a.length ? 'Wrong' : 'Not answered'}</span><span>Section ${q.d}</span>${q.c ? `<span>${esc(CASEN[q.c])}</span>` : ''}</div><div class="qtext" style="font-size:17px">${esc(q.q)}</div>
      ${a.length && !ok ? `<p class="small"><b>Your answer:</b> ${a.map(i => esc(q.o[i])).join(' + ')}</p>` : ''}<p class="small"><b>Right answer:</b> ${q.a.map(i => esc(q.o[i])).join(' + ')}</p><div class="expl">${esc(q.e)}</div></div>`; }).join('')}`;
 }
 R.quiz = () => { const Q = U.Q; if (!Q) quizSetup(); else if (Q.done) quizResults(); else quizQuestion(); };

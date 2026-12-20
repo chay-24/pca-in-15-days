@@ -3,16 +3,16 @@ window.L = window.L || {};
 L.d1 = (L.d1 || []).concat([
 {id:'d1-storage', t:'Storage types: object, block, file', h:`
 <div class="grid3">
-<div class="nest" style="--c:var(--blue)"><b>Object — Cloud Storage</b>Files of any size in "buckets". Photos, videos, backups, data lakes. Reached by URL/API.</div>
-<div class="nest" style="--c:var(--green)"><b>Block — Persistent Disk / Hyperdisk</b>A hard disk for a VM. Boot disks, databases on VMs.</div>
-<div class="nest" style="--c:var(--amber)"><b>File — Filestore</b>A shared folder (NFS) many VMs or GKE pods use at once.</div>
+<div class="nest" style="--c:var(--graphite)"><b>Object — Cloud Storage</b>Files of any size in "buckets". Photos, videos, backups, data lakes. Reached by URL/API.</div>
+<div class="nest" style="--c:var(--sage)"><b>Block — Persistent Disk / Hyperdisk</b>A hard disk for a VM. Boot disks, databases on VMs.</div>
+<div class="nest" style="--c:var(--ochre)"><b>File — Filestore</b>A shared folder (NFS) many VMs or GKE pods use at once.</div>
 </div>
 <h4>Cloud Storage classes (same speed, different price)</h4>
 <div class="hbars">
-<div class="hb"><span><b>Standard</b></span><div><i style="width:100%;--c:var(--blue)"></i><em>Hot data, used often. No minimum days.</em></div></div>
-<div class="hb"><span><b>Nearline</b></span><div><i style="width:70%;--c:var(--green)"></i><em>About once a month. Minimum 30 days.</em></div></div>
-<div class="hb"><span><b>Coldline</b></span><div><i style="width:45%;--c:var(--amber)"></i><em>About once a quarter. Minimum 90 days.</em></div></div>
-<div class="hb"><span><b>Archive</b></span><div><i style="width:20%;--c:var(--red)"></i><em>Less than once a year. Minimum 365 days.</em></div></div>
+<div class="hb"><span><b>Standard</b></span><div><i style="width:100%;--c:var(--graphite)"></i><em>Hot data, used often. No minimum days.</em></div></div>
+<div class="hb"><span><b>Nearline</b></span><div><i style="width:70%;--c:var(--sage)"></i><em>About once a month. Minimum 30 days.</em></div></div>
+<div class="hb"><span><b>Coldline</b></span><div><i style="width:45%;--c:var(--ochre)"></i><em>About once a quarter. Minimum 90 days.</em></div></div>
+<div class="hb"><span><b>Archive</b></span><div><i style="width:20%;--c:var(--brick)"></i><em>Less than once a year. Minimum 365 days.</em></div></div>
 </div>
 <p>Colder = cheaper to store but costs more to read. All classes read data in milliseconds (no waiting like tape).</p>
 <ul>
@@ -68,10 +68,10 @@ L.d1 = (L.d1 || []).concat([
 {id:'d1-data', t:'Data processing and analytics', h:`
 <p>Data moves through steps: <b>ingest → process → store → analyse</b>.</p>
 <div class="flow">
-<div style="--c:var(--blue)">Pub/Sub<small>Ingest events</small></div>
-<div style="--c:var(--green)">Dataflow<small>Clean and transform</small></div>
-<div style="--c:var(--amber)">BigQuery<small>Store and query</small></div>
-<div style="--c:var(--red)">Looker<small>Dashboards</small></div>
+<div style="--c:var(--graphite)">Pub/Sub<small>Ingest events</small></div>
+<div style="--c:var(--sage)">Dataflow<small>Clean and transform</small></div>
+<div style="--c:var(--ochre)">BigQuery<small>Store and query</small></div>
+<div style="--c:var(--brick)">Looker<small>Dashboards</small></div>
 </div>
 <div class="tw"><table class="stack"><thead><tr><th>Service</th><th>What it does (simple)</th></tr></thead><tbody>
 <tr><td><b>Pub/Sub</b></td><td>A message post office. Senders publish; receivers subscribe. Decouples systems, absorbs spikes. Keeps messages up to 31 days. At-least-once delivery (exactly-once option).</td></tr>
@@ -117,12 +117,12 @@ L.d1 = (L.d1 || []).concat([
 
 {id:'d1-ai', t:'AI and ML on Google Cloud (the big picture)', h:`
 <p>The newest exam guide puts much more weight on AI. Note the name change: <b>Vertex AI</b> is now called <b>Gemini Enterprise Agent Platform</b> ("Agent Platform") in the guide. Older material says Vertex AI — it is the same platform.</p>
-<div class="nest" style="--c:var(--green)"><b>Layers, from easiest to most control</b>
+<div class="nest" style="--c:var(--sage)"><b>Layers, from easiest to most control</b>
 <div class="flow" style="margin:6px 0">
-<div style="--c:var(--blue)">Ready AI APIs<small>Vision, Speech, Translation…</small></div>
-<div style="--c:var(--green)">Gemini models + agents<small>Prompt, ground, build agents</small></div>
-<div style="--c:var(--amber)">Tune / AutoML<small>Your data, little code</small></div>
-<div style="--c:var(--red)">Custom training<small>Your own model, GPUs/TPUs</small></div>
+<div style="--c:var(--graphite)">Ready AI APIs<small>Vision, Speech, Translation…</small></div>
+<div style="--c:var(--sage)">Gemini models + agents<small>Prompt, ground, build agents</small></div>
+<div style="--c:var(--ochre)">Tune / AutoML<small>Your data, little code</small></div>
+<div style="--c:var(--brick)">Custom training<small>Your own model, GPUs/TPUs</small></div>
 </div></div>
 <div class="tw"><table class="stack"><thead><tr><th>Name</th><th>What it is</th></tr></thead><tbody>
 <tr><td><b>Gemini models</b></td><td>Google's large language models (LLMs). Multimodal: understand text, images, audio, video, code. Good for summaries, chat, extraction, descriptions.</td></tr>
@@ -146,10 +146,10 @@ L.d1 = (L.d1 || []).concat([
 {id:'d1-mig', t:'Making a migration plan', h:`
 <h4>Google's 4 migration phases</h4>
 <div class="flow">
-<div style="--c:var(--blue)">1. Assess<small>List apps, find dependencies, TCO</small></div>
-<div style="--c:var(--green)">2. Plan<small>Landing zone: org, IAM, network</small></div>
-<div style="--c:var(--amber)">3. Deploy<small>Move workloads</small></div>
-<div style="--c:var(--red)">4. Optimize<small>Make it cheaper, better</small></div>
+<div style="--c:var(--graphite)">1. Assess<small>List apps, find dependencies, TCO</small></div>
+<div style="--c:var(--sage)">2. Plan<small>Landing zone: org, IAM, network</small></div>
+<div style="--c:var(--ochre)">3. Deploy<small>Move workloads</small></div>
+<div style="--c:var(--brick)">4. Optimize<small>Make it cheaper, better</small></div>
 </div>
 <h4>Migration types</h4>
 <div class="tw"><table class="stack"><thead><tr><th>Type</th><th>Simple meaning</th><th>Speed / benefit</th></tr></thead><tbody>

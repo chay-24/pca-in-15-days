@@ -2,12 +2,12 @@
 window.L = window.L || {};
 L.d3 = (L.d3 || []).concat([
 {id:'d3-hier', t:'Resource hierarchy: organization, folders, projects', h:`
-<div class="nest" style="--c:var(--red)"><b>Organization (example.com) — the top</b>
+<div class="nest" style="--c:var(--brick)"><b>Organization (example.com) — the top</b>
 <div class="row">
-<div class="nest" style="--c:var(--amber)"><b>Folder: Production</b>
-<div class="nest" style="--c:var(--blue)"><b>Project: shop-prod</b>VMs, buckets, databases</div></div>
-<div class="nest" style="--c:var(--amber)"><b>Folder: Development</b>
-<div class="nest" style="--c:var(--blue)"><b>Project: shop-dev</b>test resources</div></div>
+<div class="nest" style="--c:var(--ochre)"><b>Folder: Production</b>
+<div class="nest" style="--c:var(--graphite)"><b>Project: shop-prod</b>VMs, buckets, databases</div></div>
+<div class="nest" style="--c:var(--ochre)"><b>Folder: Development</b>
+<div class="nest" style="--c:var(--graphite)"><b>Project: shop-dev</b>test resources</div></div>
 </div></div>
 <ul><li><b>Organization:</b> the root, tied to your Cloud Identity or Workspace domain.</li>
 <li><b>Folders:</b> group projects by department, team or environment. Folders can be nested.</li>
@@ -30,9 +30,9 @@ L.d3 = (L.d3 || []).concat([
 {id:'d3-iam', t:'IAM: roles, least privilege, separation of duties', h:`
 <p>IAM answers: <b>who</b> (principal) can do <b>what</b> (role) on <b>which resource</b>.</p>
 <div class="flow">
-<div style="--c:var(--blue)">Principal<small>user, group, service account, domain</small></div>
-<div style="--c:var(--green)">Role<small>a set of permissions</small></div>
-<div style="--c:var(--amber)">Resource<small>org, folder, project, bucket…</small></div>
+<div style="--c:var(--graphite)">Principal<small>user, group, service account, domain</small></div>
+<div style="--c:var(--sage)">Role<small>a set of permissions</small></div>
+<div style="--c:var(--ochre)">Resource<small>org, folder, project, bucket…</small></div>
 </div>
 <h4>Three kinds of roles</h4>
 <ul><li><b>Basic roles:</b> Owner, Editor, Viewer. Very broad. <b>Avoid in production.</b></li>
@@ -52,10 +52,10 @@ L.d3 = (L.d3 || []).concat([
 <p>A <b>service account</b> is an identity for a program, not a person. A VM, Cloud Run service or pipeline uses it to call Google APIs.</p>
 <h4>From best to worst way to give a program access</h4>
 <div class="hbars">
-<div class="hb"><span>Attached service account</span><div><i style="width:100%;--c:var(--green)"></i><em>Code on Google Cloud (VM, Cloud Run, GKE with Workload Identity) gets short-lived tokens automatically.</em></div></div>
-<div class="hb"><span>Workload Identity Federation</span><div><i style="width:85%;--c:var(--green)"></i><em>Code outside Google (AWS, Azure, GitHub Actions, on-prem with OIDC/SAML) swaps its own token for a Google token. No keys.</em></div></div>
-<div class="hb"><span>Service account impersonation</span><div><i style="width:70%;--c:var(--blue)"></i><em>A user or SA briefly acts as another SA (role: Service Account Token Creator). Good for admins and testing.</em></div></div>
-<div class="hb"><span>Service account key file</span><div><i style="width:25%;--c:var(--red)"></i><em>A long-lived secret. Can leak. Last choice — rotate and store in Secret Manager if you must.</em></div></div>
+<div class="hb"><span>Attached service account</span><div><i style="width:100%;--c:var(--sage)"></i><em>Code on Google Cloud (VM, Cloud Run, GKE with Workload Identity) gets short-lived tokens automatically.</em></div></div>
+<div class="hb"><span>Workload Identity Federation</span><div><i style="width:85%;--c:var(--sage)"></i><em>Code outside Google (AWS, Azure, GitHub Actions, on-prem with OIDC/SAML) swaps its own token for a Google token. No keys.</em></div></div>
+<div class="hb"><span>Service account impersonation</span><div><i style="width:70%;--c:var(--graphite)"></i><em>A user or SA briefly acts as another SA (role: Service Account Token Creator). Good for admins and testing.</em></div></div>
+<div class="hb"><span>Service account key file</span><div><i style="width:25%;--c:var(--brick)"></i><em>A long-lived secret. Can leak. Last choice — rotate and store in Secret Manager if you must.</em></div></div>
 </div>
 <ul><li>One service account per app/purpose, with only the roles it needs.</li>
 <li>Don't use the <b>default Compute Engine service account</b> with the Editor role in production; make your own.</li>
@@ -70,10 +70,10 @@ L.d3 = (L.d3 || []).concat([
 <li>Turn on <b>2-step verification</b> (security keys for admins).</li>
 <li>Super admin accounts: few, protected, not for daily work.</li></ul>
 <div class="flow">
-<div style="--c:var(--blue)">Active Directory<small>source of truth</small></div>
-<div style="--c:var(--green)">GCDS<small>syncs users and groups</small></div>
-<div style="--c:var(--amber)">Cloud Identity<small>Google identities</small></div>
-<div style="--c:var(--red)">SAML SSO<small>log in with AD password</small></div>
+<div style="--c:var(--graphite)">Active Directory<small>source of truth</small></div>
+<div style="--c:var(--sage)">GCDS<small>syncs users and groups</small></div>
+<div style="--c:var(--ochre)">Cloud Identity<small>Google identities</small></div>
+<div style="--c:var(--brick)">SAML SSO<small>log in with AD password</small></div>
 </div>
 <div class="key"><b>Remember</b>AD to Google: GCDS for sync + SAML SSO for login. Customers of your app (not employees) → Identity Platform.</div>`},
 
@@ -100,13 +100,13 @@ L.d3 = (L.d3 || []).concat([
 
 {id:'d3-perim', t:'Stop data leaks: VPC Service Controls and security controls', h:`
 <svg class="dg" viewBox="0 0 360 150" role="img" aria-label="A service perimeter around BigQuery and Cloud Storage. Access from inside is allowed. Copying data to a bucket outside the perimeter is blocked.">
-<rect x="10" y="16" width="230" height="120" rx="14" fill="none" stroke="var(--red)" stroke-width="3" stroke-dasharray="8 5"/>
+<rect x="10" y="16" width="230" height="120" rx="14" fill="none" stroke="var(--brick)" stroke-width="3" stroke-dasharray="8 5"/>
 <text x="24" y="38" font-size="14" font-weight="700">Service perimeter</text>
-<rect x="26" y="52" width="94" height="36" rx="8" fill="var(--soft)" stroke="var(--blue)" stroke-width="2"/><text x="73" y="75" font-size="13" text-anchor="middle">BigQuery</text>
-<rect x="130" y="52" width="96" height="36" rx="8" fill="var(--soft)" stroke="var(--blue)" stroke-width="2"/><text x="178" y="75" font-size="13" text-anchor="middle">Cloud Storage</text>
+<rect x="26" y="52" width="94" height="36" rx="8" fill="var(--soft)" stroke="var(--graphite)" stroke-width="2"/><text x="73" y="75" font-size="13" text-anchor="middle">BigQuery</text>
+<rect x="130" y="52" width="96" height="36" rx="8" fill="var(--soft)" stroke="var(--graphite)" stroke-width="2"/><text x="178" y="75" font-size="13" text-anchor="middle">Cloud Storage</text>
 <text x="125" y="118" font-size="13" text-anchor="middle">Projects inside talk freely</text>
 <rect x="270" y="52" width="82" height="36" rx="8" fill="var(--soft)" stroke="var(--mute)" stroke-width="2"/><text x="311" y="68" font-size="12" text-anchor="middle">Outside</text><text x="311" y="82" font-size="12" text-anchor="middle">bucket</text>
-<line x1="226" y1="70" x2="268" y2="70" stroke="var(--red)" stroke-width="3"/><text x="247" y="60" font-size="20" text-anchor="middle" font-weight="800" style="fill:var(--red)">×</text>
+<line x1="226" y1="70" x2="268" y2="70" stroke="var(--brick)" stroke-width="3"/><text x="247" y="60" font-size="20" text-anchor="middle" font-weight="800" style="fill:var(--brick)">×</text>
 </svg>
 <ul><li><b>VPC Service Controls</b> draw a <b>perimeter</b> around Google services (BigQuery, Cloud Storage, Agent Platform…) in chosen projects.</li>
 <li>Data cannot be copied <b>out</b> of the perimeter, <b>even by someone with valid credentials</b> (stops insiders and stolen keys).</li>
@@ -132,11 +132,11 @@ L.d3 = (L.d3 || []).concat([
 {id:'d3-supply', t:'Software supply chain security', h:`
 <p>Make sure the code you run is the code you meant to run — not changed by an attacker.</p>
 <div class="flow">
-<div style="--c:var(--blue)">Source<small>reviewed code in Git</small></div>
-<div style="--c:var(--green)">Cloud Build<small>builds, signs, makes provenance</small></div>
-<div style="--c:var(--amber)">Artifact Registry<small>stores images; Artifact Analysis scans for vulnerabilities</small></div>
-<div style="--c:var(--red)">Binary Authorization<small>only signed, approved images deploy</small></div>
-<div style="--c:var(--purple)">GKE / Cloud Run<small>runs it</small></div>
+<div style="--c:var(--graphite)">Source<small>reviewed code in Git</small></div>
+<div style="--c:var(--sage)">Cloud Build<small>builds, signs, makes provenance</small></div>
+<div style="--c:var(--ochre)">Artifact Registry<small>stores images; Artifact Analysis scans for vulnerabilities</small></div>
+<div style="--c:var(--brick)">Binary Authorization<small>only signed, approved images deploy</small></div>
+<div style="--c:var(--plum)">GKE / Cloud Run<small>runs it</small></div>
 </div>
 <ul><li><b>SLSA</b> is a framework of levels for build integrity. Cloud Build can produce SLSA provenance.</li>
 <li><b>Assured Open Source Software:</b> open-source packages built and checked by Google.</li>

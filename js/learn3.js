@@ -4,11 +4,11 @@ L.d2 = (L.d2 || []).concat([
 {id:'d2-topo', t:'Network designs: Shared VPC, peering, PSC, NCC', h:`
 <h4>Shared VPC — one network, many projects</h4>
 <svg class="dg" viewBox="0 0 360 170" role="img" aria-label="A host project owns the shared VPC network. Service projects A and B put their VMs into its subnets.">
-<rect x="10" y="10" width="340" height="70" rx="12" fill="none" stroke="var(--green)" stroke-width="3"/>
+<rect x="10" y="10" width="340" height="70" rx="12" fill="none" stroke="var(--sage)" stroke-width="3"/>
 <text x="24" y="32" font-size="14" font-weight="700">Host project (network team)</text>
 <text x="24" y="54" font-size="13">Shared VPC: subnets, firewall,</text><text x="24" y="70" font-size="13">routes, VPN/Interconnect</text>
-<rect x="20" y="110" width="150" height="50" rx="10" fill="var(--soft)" stroke="var(--blue)" stroke-width="2"/><text x="95" y="132" font-size="13" text-anchor="middle" font-weight="700">Service project A</text><text x="95" y="150" font-size="13" text-anchor="middle">app team VMs</text>
-<rect x="190" y="110" width="150" height="50" rx="10" fill="var(--soft)" stroke="var(--blue)" stroke-width="2"/><text x="265" y="132" font-size="13" text-anchor="middle" font-weight="700">Service project B</text><text x="265" y="150" font-size="13" text-anchor="middle">app team GKE</text>
+<rect x="20" y="110" width="150" height="50" rx="10" fill="var(--soft)" stroke="var(--graphite)" stroke-width="2"/><text x="95" y="132" font-size="13" text-anchor="middle" font-weight="700">Service project A</text><text x="95" y="150" font-size="13" text-anchor="middle">app team VMs</text>
+<rect x="190" y="110" width="150" height="50" rx="10" fill="var(--soft)" stroke="var(--graphite)" stroke-width="2"/><text x="265" y="132" font-size="13" text-anchor="middle" font-weight="700">Service project B</text><text x="265" y="150" font-size="13" text-anchor="middle">app team GKE</text>
 <line x1="95" y1="110" x2="95" y2="80" stroke="var(--mute)" stroke-width="2"/><line x1="265" y1="110" x2="265" y2="80" stroke="var(--mute)" stroke-width="2"/>
 </svg>
 <ul><li>A central network team controls the network in the <b>host project</b>. App teams in <b>service projects</b> only create VMs/clusters in allowed subnets (role: Compute Network User).</li>
@@ -35,10 +35,10 @@ L.d2 = (L.d2 || []).concat([
 {id:'d2-hybrid', t:'Hybrid connectivity: VPN and Interconnect', h:`
 <svg class="dg" viewBox="0 0 360 160" role="img" aria-label="Your data centre connects to Google Cloud VPC by three ways: HA VPN over the internet, Partner Interconnect through a service provider, Dedicated Interconnect by a direct cable.">
 <rect x="6" y="40" width="96" height="80" rx="10" fill="var(--soft)" stroke="var(--mute)" stroke-width="2"/><text x="54" y="76" font-size="13" text-anchor="middle" font-weight="700">Your data</text><text x="54" y="93" font-size="13" text-anchor="middle" font-weight="700">centre</text>
-<rect x="258" y="40" width="96" height="80" rx="10" fill="var(--soft)" stroke="var(--blue)" stroke-width="2"/><text x="306" y="76" font-size="13" text-anchor="middle" font-weight="700">Google</text><text x="306" y="93" font-size="13" text-anchor="middle" font-weight="700">Cloud VPC</text>
-<line x1="102" y1="52" x2="258" y2="52" stroke="var(--amber)" stroke-width="4" stroke-dasharray="7 5"/><text x="180" y="44" font-size="13" text-anchor="middle">HA VPN (internet, encrypted)</text>
-<line x1="102" y1="82" x2="258" y2="82" stroke="var(--green)" stroke-width="5"/><text x="180" y="76" font-size="13" text-anchor="middle">Partner Interconnect</text>
-<line x1="102" y1="112" x2="258" y2="112" stroke="var(--blue)" stroke-width="7"/><text x="180" y="105" font-size="13" text-anchor="middle">Dedicated Interconnect</text>
+<rect x="258" y="40" width="96" height="80" rx="10" fill="var(--soft)" stroke="var(--graphite)" stroke-width="2"/><text x="306" y="76" font-size="13" text-anchor="middle" font-weight="700">Google</text><text x="306" y="93" font-size="13" text-anchor="middle" font-weight="700">Cloud VPC</text>
+<line x1="102" y1="52" x2="258" y2="52" stroke="var(--ochre)" stroke-width="4" stroke-dasharray="7 5"/><text x="180" y="44" font-size="13" text-anchor="middle">HA VPN (internet, encrypted)</text>
+<line x1="102" y1="82" x2="258" y2="82" stroke="var(--sage)" stroke-width="5"/><text x="180" y="76" font-size="13" text-anchor="middle">Partner Interconnect</text>
+<line x1="102" y1="112" x2="258" y2="112" stroke="var(--graphite)" stroke-width="7"/><text x="180" y="105" font-size="13" text-anchor="middle">Dedicated Interconnect</text>
 <text x="180" y="145" font-size="13" text-anchor="middle" class="m">Cloud Router uses BGP to share routes</text>
 </svg>
 <div class="tw"><table class="stack"><thead><tr><th>Option</th><th>Speed</th><th>Uptime SLA</th><th>Use when</th></tr></thead><tbody>
@@ -108,9 +108,9 @@ L.d2 = (L.d2 || []).concat([
 
 {id:'d2-gke', t:'Containers and GKE (Kubernetes)', h:`
 <p><b>Kubernetes</b> runs and heals containers for you. <b>GKE</b> is Google's managed Kubernetes.</p>
-<div class="nest" style="--c:var(--green)"><b>GKE cluster</b>
-<div class="row"><div class="nest" style="--c:var(--blue)"><b>Control plane</b>Google runs it (API server, scheduler)</div>
-<div class="nest" style="--c:var(--amber)"><b>Node pools</b>VMs that run your pods. Different machine types per pool (CPU, GPU, Spot).</div></div></div>
+<div class="nest" style="--c:var(--sage)"><b>GKE cluster</b>
+<div class="row"><div class="nest" style="--c:var(--graphite)"><b>Control plane</b>Google runs it (API server, scheduler)</div>
+<div class="nest" style="--c:var(--ochre)"><b>Node pools</b>VMs that run your pods. Different machine types per pool (CPU, GPU, Spot).</div></div></div>
 <ul><li><b>Autopilot</b> (recommended for most): Google manages nodes, security and scaling; you pay for pod resources. <b>Standard</b>: you manage nodes; more control (special kernels, node settings).</li>
 <li><b>Regional cluster:</b> control plane and nodes in 3 zones — survives a zone failure. <b>Zonal</b> is cheaper but less available.</li>
 <li><b>Scaling:</b> Horizontal Pod Autoscaler (more pods), Vertical Pod Autoscaler (bigger pods), Cluster Autoscaler (more nodes), node auto-provisioning.</li>
@@ -125,12 +125,12 @@ L.d2 = (L.d2 || []).concat([
 <p>Section 2.4. Remember: <b>Agent Platform</b> = the new name of <b>Vertex AI</b>.</p>
 <h4>The ML life cycle</h4>
 <div class="flow">
-<div style="--c:var(--blue)">Data<small>BigQuery, Cloud Storage, Feature Store</small></div>
-<div style="--c:var(--green)">Train / tune<small>AutoML, custom, GPUs/TPUs</small></div>
-<div style="--c:var(--amber)">Evaluate<small>metrics, Gen AI evaluation</small></div>
-<div style="--c:var(--purple)">Register<small>Model Registry</small></div>
-<div style="--c:var(--red)">Deploy<small>Endpoints, batch prediction</small></div>
-<div style="--c:var(--teal)">Monitor<small>drift, skew</small></div>
+<div style="--c:var(--graphite)">Data<small>BigQuery, Cloud Storage, Feature Store</small></div>
+<div style="--c:var(--sage)">Train / tune<small>AutoML, custom, GPUs/TPUs</small></div>
+<div style="--c:var(--ochre)">Evaluate<small>metrics, Gen AI evaluation</small></div>
+<div style="--c:var(--plum)">Register<small>Model Registry</small></div>
+<div style="--c:var(--brick)">Deploy<small>Endpoints, batch prediction</small></div>
+<div style="--c:var(--pine)">Monitor<small>drift, skew</small></div>
 </div>
 <ul><li><b>Agent Platform Pipelines</b> (Vertex AI Pipelines): automate all the steps above as one repeatable pipeline (based on Kubeflow Pipelines or TFX). This is <b>MLOps</b>: retrain automatically when data changes.</li>
 <li><b>Data integration:</b> read training data from BigQuery and Cloud Storage; <b>Feature Store</b> serves the same features for training and prediction; datasets and labelling; Dataflow to prepare data.</li>

@@ -1,7 +1,7 @@
 // One-page review for the last day.
 window.CHEAT = `
 <p class="mute">Read this the night before and the morning of the exam.</p>
-<h3 style="--c:var(--blue)">Numbers to remember</h3>
+<h3 style="--c:var(--graphite)">Numbers to remember</h3>
 <div class="kv">
 <div>99.9% / 99.99% / 99.999%</div><div>43.8 min / 4.4 min / 26 s of downtime a month</div>
 <div>Storage minimum days</div><div>Standard 0 · Nearline 30 · Coldline 90 · Archive 365</div>
@@ -20,7 +20,7 @@ window.CHEAT = `
 <div>Exam</div><div>2 hours · 50–60 questions · 2 case studies (20–30%) · pass/fail</div>
 </div>
 
-<h3 style="--c:var(--green)">If you see this → think this</h3>
+<h3 style="--c:var(--sage)">If you see this → think this</h3>
 <div class="kv">
 <div>Least operational overhead</div><div>Serverless / managed (Cloud Run, BigQuery, Autopilot)</div>
 <div>Lift and shift, no code change</div><div>Compute Engine · Migrate to Virtual Machines</div>
@@ -97,7 +97,7 @@ window.CHEAT = `
 <div>AI helps design / troubleshoot Cloud</div><div>Gemini Cloud Assist</div>
 </div>
 
-<h3 style="--c:var(--red)">Rules Google always likes</h3>
+<h3 style="--c:var(--brick)">Rules Google always likes</h3>
 <ul>
 <li>Least privilege. Roles to groups. Predefined roles before custom. No basic roles in production.</li>
 <li>No service account keys if anything else works.</li>
@@ -109,7 +109,7 @@ window.CHEAT = `
 <li>Simplest service that meets <b>all</b> requirements.</li>
 </ul>
 
-<h3 style="--c:var(--amber)">Exam day</h3>
+<h3 style="--c:var(--ochre)">Exam day</h3>
 <ul>
 <li>Online exam: clean desk, ID ready, webcam, quiet room; check your computer the day before.</li>
 <li>About 2 minutes per question. Mark hard ones and come back.</li>

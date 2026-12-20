@@ -1,6 +1,6 @@
 // The 4 official case studies, retold in simple English, with solution maps.
 window.CASES = [
-{id:'altostrat', name:'Altostrat Media', c:'var(--purple)', url:'https://services.google.com/fh/files/misc/v6.1_pca_altostrat_media_case_study_english.pdf',
+{id:'altostrat', name:'Altostrat Media', c:'var(--plum)', url:'https://services.google.com/fh/files/misc/v6.1_pca_altostrat_media_case_study_english.pdf',
  one:'A big media company (podcasts, news, documentaries) that wants gen AI for search, chat, summaries and safe content.',
  story:'Altostrat has a huge library of audio and video. They already use Google Cloud a lot. They want AI to give users personal recommendations, let them talk to the platform in natural language, give 24/7 self-service help, and make money with dynamic pricing and targeted marketing. Reliability and cost are their top priorities.',
  now:['GKE runs their content management and delivery platform','Media library (documents, audio, video) is in Cloud Storage','BigQuery is their main data warehouse (user behaviour, audience data)','Cloud Run functions do event tasks: video transcoding, metadata extraction, recommendations','Some legacy on-premises systems for content ingestion and archive — to be moved soon','Users log in with Google Identity plus third-party identity providers','Monitoring: Cloud Monitoring + open-source Prometheus; alerts mostly by email'],
@@ -19,7 +19,7 @@ window.CASES = [
  ],
  tips:['They are already on Google Cloud — answers should build on GKE, Cloud Storage, BigQuery, not replace them.','"Reliability and cost management are our top priorities" — pick cost-smart and reliable options.','Hybrid Kubernetes + central management = GKE fleets / Google Distributed Cloud.','Harmful content = SafeSearch / Video Intelligence / Model Armor.']},
 
-{id:'cymbal', name:'Cymbal Retail', c:'var(--amber)', url:'https://services.google.com/fh/files/misc/v6.1_pca_cymbal_retail_case_study_english.pdf',
+{id:'cymbal', name:'Cymbal Retail', c:'var(--ochre)', url:'https://services.google.com/fh/files/misc/v6.1_pca_cymbal_retail_case_study_english.pdf',
  one:'A fast-growing online shop with a huge product catalog that wants gen AI for product data, image creation and conversational shopping.',
  story:'Cymbal sells many kinds of products. Managing the catalog by hand is slow and full of errors. They want three things: (1) use gen AI to create product attributes, descriptions and images from supplier data, (2) AI shopping assistants on web and mobile that understand natural language and find the right products using Google\'s Discovery AI, and (3) a modern, cloud-based tech stack with less manual work.',
  now:['Mix of on-premises and cloud systems','Databases: MySQL, Microsoft SQL Server, Redis, MongoDB','Kubernetes clusters for containers','Legacy file-based integrations: SFTP transfers, ETL batch jobs','Custom web app that searches products by querying relational databases for names and categories','IVR phone system routes calls to departments','Call centre agents type in orders by hand when customers get stuck','Monitoring with open-source tools: Grafana, Nagios, Elastic','Problems: manual and error-prone work, data silos, hard to add new tech'],
@@ -39,7 +39,7 @@ window.CASES = [
  ],
  tips:['Look for "Discovery AI" → Vertex AI Search for commerce.','IVR + call centre costs → Conversational Agents / Customer Engagement Suite.','Generated content must be reviewed → human-in-the-loop.','Same database list as EHR (MySQL, SQL Server, Redis, MongoDB) — know the Google target for each.']},
 
-{id:'ehr', name:'EHR Healthcare', c:'var(--red)', url:'https://services.google.com/fh/files/misc/v6.1_pca_ehr_healthcare_case_study_english.pdf',
+{id:'ehr', name:'EHR Healthcare', c:'var(--brick)', url:'https://services.google.com/fh/files/misc/v6.1_pca_ehr_healthcare_case_study_english.pdf',
  one:'A health-record software company leaving its colocation data centres for Google Cloud, needing scale, 99.9% uptime and compliance.',
  story:'EHR sells electronic health record software (SaaS) to medical offices, hospitals and insurers in many countries. Business is growing very fast. They must scale, update their disaster recovery plan, and release software faster with continuous deployment. A data-centre lease is about to expire, so time matters.',
  now:['Hosted in several colocation facilities; one lease is ending soon','Customer apps are web-based; many are now containers on Kubernetes clusters','Databases: MySQL, MS SQL Server, Redis, MongoDB','Legacy file- and API-based integrations with insurers stay on-premises (to be replaced in a few years; not moving now)','Users managed in Microsoft Active Directory','Monitoring with various open-source tools; alerts by email, often ignored','Executive: outages came from misconfigured systems, not enough capacity for spikes, and inconsistent monitoring'],
@@ -61,7 +61,7 @@ window.CASES = [
  ],
  tips:['Health data → HIPAA → BAA, encryption, audit logs, VPC Service Controls.','"Alerts are ignored" → better alerting policies and channels, SLO-based alerts.','"Misconfigured systems" → Infrastructure as Code + policy controls.','Legacy insurer systems are NOT moving now — connect, don\'t migrate them.']},
 
-{id:'knight', name:'KnightMotives Automotive', c:'var(--blue)', url:'https://services.google.com/fh/gumdrop/preview/misc/v6.1_pca_knightmotives_automotive_case_study_english.pdf',
+{id:'knight', name:'KnightMotives Automotive', c:'var(--graphite)', url:'https://services.google.com/fh/gumdrop/preview/misc/v6.1_pca_knightmotives_automotive_case_study_english.pdf',
  one:'A car maker (electric, hybrid, petrol, self-driving) that wants a modern AI-powered experience in every car, better dealer tools and data monetization.',
  story:'KnightMotives\' electric cars have modern in-car tech, but hybrid and petrol models don\'t, and sales are falling. Within five years they want a consistent, AI-powered experience in all models, plus better online ordering (build-to-order), better tools for dealers and mechanics, and new money from selling data insights. Past data breaches make security critical. EU data protection rules matter a lot, especially for self-driving cars. They also want to upskill employees.',
  now:['IT is mostly on-premises, some apps on major clouds','Supply chain runs on an old mainframe; ERP is old too, so promotions and dealer discounts are hard','Dealers have no budget for new equipment','Many code bases across vehicles; lots of technical debt','Weak network links to factories and to cars in rural areas','Online ordering is unreliable; corporate data is siloed; AI infrastructure is obsolete'],

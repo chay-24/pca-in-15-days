@@ -11,10 +11,10 @@ L.d1 = (L.d1 || []).concat([
 <li>Google suggests 3+ years of IT experience and 1+ year with Google Cloud. But it is not required.</li></ul>
 <h4>A simple way to answer every question</h4>
 <div class="flow">
-<div style="--c:var(--blue)">1. Read the last line<small>What do they really ask?</small></div>
-<div style="--c:var(--green)">2. Find the key words<small>cheapest, fastest, least work, global, secure</small></div>
-<div style="--c:var(--red)">3. Cross out wrong ones<small>breaks a rule or need</small></div>
-<div style="--c:var(--amber)">4. Pick the Google way<small>managed, simple, secure</small></div>
+<div style="--c:var(--graphite)">1. Read the last line<small>What do they really ask?</small></div>
+<div style="--c:var(--sage)">2. Find the key words<small>cheapest, fastest, least work, global, secure</small></div>
+<div style="--c:var(--brick)">3. Cross out wrong ones<small>breaks a rule or need</small></div>
+<div style="--c:var(--ochre)">4. Pick the Google way<small>managed, simple, secure</small></div>
 </div>
 <h4>Key words and what they usually mean</h4>
 <div class="tw"><table class="stack"><thead><tr><th>If the question says…</th><th>Lean towards…</th></tr></thead><tbody>
@@ -32,12 +32,12 @@ L.d1 = (L.d1 || []).concat([
 {id:'d1-waf', t:'The Well-Architected Framework (6 pillars)', h:`
 <p>The official guide says this framework is a <b>key requirement</b>. It is Google's list of good habits for building on the cloud. Think of it as six "pillars" that hold up a house.</p>
 <div class="grid3">
-<div class="nest" style="--c:var(--teal)"><b>1. Operational excellence</b>Run things well: automation, monitoring, small safe changes, learn from incidents.</div>
-<div class="nest" style="--c:var(--red)"><b>2. Security, privacy and compliance</b>Least privilege, encryption, zero trust, follow the law.</div>
-<div class="nest" style="--c:var(--blue)"><b>3. Reliability</b>Stay up. Use many zones, plan for failure, test recovery.</div>
-<div class="nest" style="--c:var(--purple)"><b>4. Cost optimization</b>Pay only for what you need. Watch spend. Right-size.</div>
-<div class="nest" style="--c:var(--amber)"><b>5. Performance optimization</b>Fast and scalable. Choose the right resources and place them near users.</div>
-<div class="nest" style="--c:var(--green)"><b>6. Sustainability</b>Use less energy: pick low-carbon regions, avoid idle resources.</div>
+<div class="nest" style="--c:var(--pine)"><b>1. Operational excellence</b>Run things well: automation, monitoring, small safe changes, learn from incidents.</div>
+<div class="nest" style="--c:var(--brick)"><b>2. Security, privacy and compliance</b>Least privilege, encryption, zero trust, follow the law.</div>
+<div class="nest" style="--c:var(--graphite)"><b>3. Reliability</b>Stay up. Use many zones, plan for failure, test recovery.</div>
+<div class="nest" style="--c:var(--plum)"><b>4. Cost optimization</b>Pay only for what you need. Watch spend. Right-size.</div>
+<div class="nest" style="--c:var(--ochre)"><b>5. Performance optimization</b>Fast and scalable. Choose the right resources and place them near users.</div>
+<div class="nest" style="--c:var(--sage)"><b>6. Sustainability</b>Use less energy: pick low-carbon regions, avoid idle resources.</div>
 </div>
 <h4>Ideas from each pillar that appear in questions</h4>
 <ul>
@@ -54,8 +54,8 @@ L.d1 = (L.d1 || []).concat([
 <p>An architect first listens. What does the business want? Then turns that into technical choices.</p>
 <h4>Functional vs non-functional</h4>
 <div class="grid2">
-<div class="nest" style="--c:var(--blue)"><b>Functional = what it does</b>"Customers can order online." "Upload a video and get a summary."</div>
-<div class="nest" style="--c:var(--green)"><b>Non-functional = how well it does it</b>Speed, uptime (99.9%), security, cost, scale, where data lives.</div>
+<div class="nest" style="--c:var(--graphite)"><b>Functional = what it does</b>"Customers can order online." "Upload a video and get a summary."</div>
+<div class="nest" style="--c:var(--sage)"><b>Non-functional = how well it does it</b>Speed, uptime (99.9%), security, cost, scale, where data lives.</div>
 </div>
 <h4>Words for money</h4>
 <ul>
@@ -85,8 +85,8 @@ L.d1 = (L.d1 || []).concat([
 {id:'d1-ha', t:'High availability, scaling and latency', h:`
 <p><b>High availability (HA)</b> means your app stays up even when something breaks. The trick: <b>no single point of failure</b>.</p>
 <h4>Where Google Cloud lives</h4>
-<div class="nest" style="--c:var(--blue)"><b>Region (e.g., us-central1) — a city area</b>
-<div class="row"><div class="nest" style="--c:var(--green)"><b>Zone a</b>a data centre</div><div class="nest" style="--c:var(--green)"><b>Zone b</b>a data centre</div><div class="nest" style="--c:var(--green)"><b>Zone c</b>a data centre</div></div></div>
+<div class="nest" style="--c:var(--graphite)"><b>Region (e.g., us-central1) — a city area</b>
+<div class="row"><div class="nest" style="--c:var(--sage)"><b>Zone a</b>a data centre</div><div class="nest" style="--c:var(--sage)"><b>Zone b</b>a data centre</div><div class="nest" style="--c:var(--sage)"><b>Zone c</b>a data centre</div></div></div>
 <ul><li><b>Zonal</b> resource lives in one zone (a VM, a zonal disk). If the zone fails, it fails.</li>
 <li><b>Regional</b> resource is copied across zones (regional MIG, regional GKE cluster, Cloud SQL HA, regional disk).</li>
 <li><b>Multi-region / global</b> spans regions (Spanner multi-region, Cloud Storage multi-region, global load balancer, VPC network).</li></ul>
@@ -94,22 +94,22 @@ L.d1 = (L.d1 || []).concat([
 <svg class="dg" viewBox="0 0 360 250" role="img" aria-label="Users go to a global load balancer, which sends traffic to two managed instance groups in two zones, which use a Cloud SQL primary with a standby in another zone">
 <rect x="120" y="6" width="120" height="30" rx="8" fill="none" stroke="var(--mute)" stroke-width="2"/><text x="180" y="26" font-size="14" text-anchor="middle">Users</text>
 <line x1="180" y1="36" x2="180" y2="56" stroke="var(--mute)" stroke-width="2"/>
-<rect x="80" y="56" width="200" height="32" rx="8" fill="var(--blue)"/><text x="180" y="77" font-size="14" text-anchor="middle" style="fill:#fff">Load balancer + Cloud CDN</text>
-<rect x="10" y="100" width="340" height="140" rx="12" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="6 4"/><text x="20" y="118" font-size="13">Region</text>
+<rect x="80" y="56" width="200" height="32" rx="8" fill="var(--graphite)"/><text x="180" y="77" font-size="14" text-anchor="middle" style="fill:var(--bg)">Load balancer + Cloud CDN</text>
+<rect x="10" y="100" width="340" height="140" rx="12" fill="none" stroke="var(--graphite)" stroke-width="2" stroke-dasharray="6 4"/><text x="20" y="118" font-size="13">Region</text>
 <line x1="130" y1="88" x2="95" y2="128" stroke="var(--mute)" stroke-width="2"/><line x1="230" y1="88" x2="265" y2="128" stroke="var(--mute)" stroke-width="2"/>
-<rect x="25" y="128" width="140" height="44" rx="8" fill="none" stroke="var(--green)" stroke-width="2"/><text x="95" y="146" font-size="13" text-anchor="middle">Zone a</text><text x="95" y="163" font-size="13" text-anchor="middle">VMs (MIG)</text>
-<rect x="195" y="128" width="140" height="44" rx="8" fill="none" stroke="var(--green)" stroke-width="2"/><text x="265" y="146" font-size="13" text-anchor="middle">Zone b</text><text x="265" y="163" font-size="13" text-anchor="middle">VMs (MIG)</text>
-<rect x="25" y="186" width="140" height="40" rx="8" fill="var(--soft)" stroke="var(--red)" stroke-width="2"/><text x="95" y="211" font-size="13" text-anchor="middle">Cloud SQL primary</text>
-<rect x="195" y="186" width="140" height="40" rx="8" fill="var(--soft)" stroke="var(--red)" stroke-width="2" stroke-dasharray="5 3"/><text x="265" y="211" font-size="13" text-anchor="middle">Standby (sync copy)</text>
-<line x1="165" y1="206" x2="195" y2="206" stroke="var(--red)" stroke-width="2"/>
+<rect x="25" y="128" width="140" height="44" rx="8" fill="none" stroke="var(--sage)" stroke-width="2"/><text x="95" y="146" font-size="13" text-anchor="middle">Zone a</text><text x="95" y="163" font-size="13" text-anchor="middle">VMs (MIG)</text>
+<rect x="195" y="128" width="140" height="44" rx="8" fill="none" stroke="var(--sage)" stroke-width="2"/><text x="265" y="146" font-size="13" text-anchor="middle">Zone b</text><text x="265" y="163" font-size="13" text-anchor="middle">VMs (MIG)</text>
+<rect x="25" y="186" width="140" height="40" rx="8" fill="var(--soft)" stroke="var(--brick)" stroke-width="2"/><text x="95" y="211" font-size="13" text-anchor="middle">Cloud SQL primary</text>
+<rect x="195" y="186" width="140" height="40" rx="8" fill="var(--soft)" stroke="var(--brick)" stroke-width="2" stroke-dasharray="5 3"/><text x="265" y="211" font-size="13" text-anchor="middle">Standby (sync copy)</text>
+<line x1="165" y1="206" x2="195" y2="206" stroke="var(--brick)" stroke-width="2"/>
 </svg>
 <h4>How many "nines"? Downtime allowed</h4>
 <div class="hbars">
-<div class="hb"><span>99%</span><div><i style="width:100%;--c:var(--red)"></i><em>7.3 hours a month · 3.65 days a year</em></div></div>
-<div class="hb"><span>99.9%</span><div><i style="width:60%;--c:var(--amber)"></i><em>43.8 minutes a month · 8.8 hours a year</em></div></div>
-<div class="hb"><span>99.95%</span><div><i style="width:40%;--c:var(--amber)"></i><em>21.9 minutes a month</em></div></div>
-<div class="hb"><span>99.99%</span><div><i style="width:18%;--c:var(--green)"></i><em>4.4 minutes a month · 52.6 minutes a year</em></div></div>
-<div class="hb"><span>99.999%</span><div><i style="width:6%;--c:var(--green)"></i><em>26 seconds a month · 5.3 minutes a year</em></div></div>
+<div class="hb"><span>99%</span><div><i style="width:100%;--c:var(--brick)"></i><em>7.3 hours a month · 3.65 days a year</em></div></div>
+<div class="hb"><span>99.9%</span><div><i style="width:60%;--c:var(--ochre)"></i><em>43.8 minutes a month · 8.8 hours a year</em></div></div>
+<div class="hb"><span>99.95%</span><div><i style="width:40%;--c:var(--ochre)"></i><em>21.9 minutes a month</em></div></div>
+<div class="hb"><span>99.99%</span><div><i style="width:18%;--c:var(--sage)"></i><em>4.4 minutes a month · 52.6 minutes a year</em></div></div>
+<div class="hb"><span>99.999%</span><div><i style="width:6%;--c:var(--sage)"></i><em>26 seconds a month · 5.3 minutes a year</em></div></div>
 </div>
 <p><b>Chain math:</b> if your app needs part A (99.9%) <b>and</b> part B (99.9%), total is 99.9% × 99.9% ≈ <b>99.8%</b>. Parts in a chain lower the total. Copies side by side raise it.</p>
 <h4>Scaling</h4>
@@ -127,11 +127,11 @@ L.d1 = (L.d1 || []).concat([
 <p>A disaster is a big failure: a zone or region goes down, data is deleted, or ransomware hits. You plan with two numbers.</p>
 <svg class="dg" viewBox="0 0 360 120" role="img" aria-label="Timeline: last backup, then disaster, then service back. RPO is the time between last backup and disaster. RTO is the time between disaster and service back.">
 <line x1="20" y1="60" x2="340" y2="60" stroke="var(--mute)" stroke-width="3"/>
-<circle cx="70" cy="60" r="8" fill="var(--blue)"/><text x="70" y="96" font-size="13" text-anchor="middle">Last backup</text>
-<circle cx="180" cy="60" r="8" fill="var(--red)"/><text x="180" y="96" font-size="13" text-anchor="middle">Disaster</text>
-<circle cx="300" cy="60" r="8" fill="var(--green)"/><text x="300" y="96" font-size="13" text-anchor="middle">Back online</text>
-<path d="M70 40 H180" stroke="var(--blue)" stroke-width="4"/><text x="125" y="30" font-size="14" text-anchor="middle" font-weight="700">RPO = data lost</text>
-<path d="M180 40 H300" stroke="var(--green)" stroke-width="4"/><text x="240" y="30" font-size="14" text-anchor="middle" font-weight="700">RTO = time down</text>
+<circle cx="70" cy="60" r="8" fill="var(--graphite)"/><text x="70" y="96" font-size="13" text-anchor="middle">Last backup</text>
+<circle cx="180" cy="60" r="8" fill="var(--brick)"/><text x="180" y="96" font-size="13" text-anchor="middle">Disaster</text>
+<circle cx="300" cy="60" r="8" fill="var(--sage)"/><text x="300" y="96" font-size="13" text-anchor="middle">Back online</text>
+<path d="M70 40 H180" stroke="var(--graphite)" stroke-width="4"/><text x="125" y="30" font-size="14" text-anchor="middle" font-weight="700">RPO = data lost</text>
+<path d="M180 40 H300" stroke="var(--sage)" stroke-width="4"/><text x="240" y="30" font-size="14" text-anchor="middle" font-weight="700">RTO = time down</text>
 </svg>
 <ul><li><b>RPO</b> (Recovery Point Objective): how much <b>data</b> (in time) can you lose? "RPO 15 minutes" = you may lose the last 15 minutes of data.</li>
 <li><b>RTO</b> (Recovery Time Objective): how long can you be <b>down</b>? "RTO 1 hour" = must be back within an hour.</li></ul>
@@ -158,11 +158,11 @@ L.d1 = (L.d1 || []).concat([
 {id:'d1-compute', t:'Choosing compute: VMs, GKE, Cloud Run and more', h:`
 <p>Google has many ways to run code. Going right in the line below means <b>less work for you</b> but <b>less control</b>.</p>
 <div class="flow">
-<div style="--c:var(--red)">Compute Engine<small>VMs. Full control.</small></div>
-<div style="--c:var(--amber)">GKE Standard<small>Kubernetes, you manage nodes</small></div>
-<div style="--c:var(--green)">GKE Autopilot<small>Kubernetes, Google manages nodes</small></div>
-<div style="--c:var(--blue)">Cloud Run<small>Containers, serverless</small></div>
-<div style="--c:var(--teal)">Cloud Run functions<small>Small pieces of code on events</small></div>
+<div style="--c:var(--brick)">Compute Engine<small>VMs. Full control.</small></div>
+<div style="--c:var(--ochre)">GKE Standard<small>Kubernetes, you manage nodes</small></div>
+<div style="--c:var(--sage)">GKE Autopilot<small>Kubernetes, Google manages nodes</small></div>
+<div style="--c:var(--graphite)">Cloud Run<small>Containers, serverless</small></div>
+<div style="--c:var(--pine)">Cloud Run functions<small>Small pieces of code on events</small></div>
 </div>
 <div class="tw"><table class="stack"><thead><tr><th>Service</th><th>Use it when</th><th>Key facts</th></tr></thead><tbody>
 <tr><td><b>Compute Engine</b></td><td>Lift and shift, special OS, licences, GPUs, full control</td><td>You patch the OS. Use managed instance groups (MIGs) to autoscale and autoheal.</td></tr>
@@ -191,9 +191,9 @@ L.d1 = (L.d1 || []).concat([
 <li><b>Confidential VM:</b> data stays encrypted even while in memory (in use).</li></ul>
 <h4>Ways to pay less</h4>
 <div class="hbars">
-<div class="hb"><span>Spot VMs</span><div><i style="width:91%;--c:var(--green)"></i><em>60–91% off. Google can stop them any time (30 second warning).</em></div></div>
-<div class="hb"><span>Committed use</span><div><i style="width:60%;--c:var(--blue)"></i><em>Up to about 55–70% off. Promise 1 or 3 years.</em></div></div>
-<div class="hb"><span>Sustained use</span><div><i style="width:30%;--c:var(--amber)"></i><em>Up to about 30% off, automatic, for VMs running most of the month (some families).</em></div></div>
+<div class="hb"><span>Spot VMs</span><div><i style="width:91%;--c:var(--sage)"></i><em>60–91% off. Google can stop them any time (30 second warning).</em></div></div>
+<div class="hb"><span>Committed use</span><div><i style="width:60%;--c:var(--graphite)"></i><em>Up to about 55–70% off. Promise 1 or 3 years.</em></div></div>
+<div class="hb"><span>Sustained use</span><div><i style="width:30%;--c:var(--ochre)"></i><em>Up to about 30% off, automatic, for VMs running most of the month (some families).</em></div></div>
 </div>
 <ul><li><b>Spot VMs</b> are for work that can stop and restart: batch jobs, rendering, CI tests, fault-tolerant ML training with checkpoints. <b>Never</b> for a database that must stay up. (Old name: preemptible VMs, which stopped after 24 hours.)</li>
 <li><b>Committed use discounts (CUDs)</b> for steady, always-on work. Resource-based (vCPU/memory) or spend-based (flexible).</li>
